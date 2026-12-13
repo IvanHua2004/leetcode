@@ -1,21 +1,24 @@
 class Solution:
     def closeStrings(self, word1: str, word2: str) -> bool:
-        hashmap1 = {}
-        hashmap2 = {}
-
         if len(word1) != len(word2):
             return False
         
-        for letter in word1:
-            if letter not in hashmap1:
-                hashmap1[letter] = 1
-            else:
-                hashmap1[letter] += 1
-        
-        for letter in word2:
-            if letter not in hashmap2:
-                hashmap2[letter] = 1
-            else:
-                hashmap2[letter] += 1
+        dict1 = {}
+        dict2 = {}
 
-        return (hashmap1.keys() == hashmap2.keys() and sorted(hashmap1.values()) == sorted(hashmap2.values()))
+        for i in word1:
+            if i not in dict1:
+                dict1[i] = 1
+            else:
+                dict1[i] += 1
+
+        for i in word2:
+            if i not in dict2:
+                dict2[i] = 1
+            else:
+                dict2[i] += 1
+        
+        if dict1.keys() != dict2.keys():
+            return False
+        
+        return sorted(dict1.values()) == sorted(dict2.values())
