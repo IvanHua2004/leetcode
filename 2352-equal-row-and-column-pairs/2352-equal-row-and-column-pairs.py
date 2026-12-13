@@ -1,14 +1,19 @@
 class Solution:
     def equalPairs(self, grid: list[list[int]]) -> int:
-        n = len(grid)
-        d = {}
+        dictionary = dict()
         total = 0
+        n = len(grid)
 
-        for i in range(n):
-            key = tuple([grid[j][i] for j in range(n)])
-            d[key] = d.get(key, 0) + 1
-        
         for row in grid:
-            total += d.get(tuple(row), 0)
-        
+            if str(row) not in dictionary:
+                dictionary[str(row)] = 1
+            else:
+                dictionary[str(row)] += 1
+
+        for j in range(n):
+            col = []
+            for i in range(n):
+                col.append(grid[i][j])
+            total += dictionary.get(str(col), 0)
+
         return total
