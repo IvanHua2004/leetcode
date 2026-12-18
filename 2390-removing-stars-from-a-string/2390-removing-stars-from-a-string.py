@@ -1,9 +1,9 @@
 class Solution:
     def removeStars(self, s: str) -> str:
         res = []
-        for char in s:
-            if char != "*":
-                res.append(char)
+        for c in s:
+            if c != "*":
+                res.append(c)
             else:
                 res.pop()
         return "".join(res)
