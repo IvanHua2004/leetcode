@@ -1,13 +1,27 @@
-class Solution:
-    def multinomial(self, n):
-        return factorial(sum(n))/prod([factorial(i) for i in n])
-  
-    def getProbability(self, balls):
-        k, n, Q = len(balls), sum(balls)// 2, 0
-        arrays = [range(0,i+1) for i in balls]
-        t = list(product(*arrays))
-        for i in range(len(t)):
-            if sum(t[i]) == n and t[i].count(0) == t[-i-1].count(0):
-                Q += self.multinomial(t[i]) * self.multinomial(t[-i-1]) 
+from functools import cache
+from math import comb
+from typing import List
 
-        return Q / self.multinomial(list(balls))     
+class Solution:
+    def getProbability(self, balls: List[int]) -> float:
+        n = sum(balls) // 2
+
+        @cache
+        def ways(i, count, diff):
+            if count > n:
+                return 0
+            if i == len(balls):
+                return 1 if count == n and diff == 0 else 0
+
+            total = 0
+            for x in range(balls[i] + 1):
+                if x == 0:
+                    change = -1
+                elif x == balls[i]:
+                    change = 1
+                else:
+                    change = 0
+                total += comb(balls[i], x) * ways(i + 1, count + x, diff + change)
+            return total
+
+        return ways(0, 0, 0) / comb(2 * n, n)
